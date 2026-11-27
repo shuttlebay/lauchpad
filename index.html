@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101417" />
+    <meta name="description" content="Launchpad locale per aprire e gestire le applicazioni nelle workspace di Federico." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Launchpad" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <title>Launchpad · Federico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Launchpad home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>launchpad</span>
+        </a>
+        <div class="topbar-meta"><span class="pulse"></span><span id="clock">--:--</span><span class="meta-separator"></span><span>workspace locale</span></div>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy">
+            <h1>Apri il prossimo<br /><em>progetto.</em></h1>
+            <p class="hero-lede">Un indice operativo per le applicazioni locali in sviluppo e in archivio.</p>
+          </div>
+          <div class="hero-orbit" aria-hidden="true"><span class="orbit-ring ring-one"></span><span class="orbit-ring ring-two"></span><span class="orbit-core">10</span></div>
+        </section>
+
+        <section class="toolbar" aria-label="Filtra applicazioni">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            <input id="search" type="search" placeholder="Cerca un'applicazione..." autocomplete="off" />
+            <kbd>/</kbd>
+          </div>
+          <div class="filters" role="group" aria-label="Sorgente">
+            <button class="filter is-active" data-filter="all">Tutte <span id="count-all">10</span></button>
+            <button class="filter" data-filter="project">C:\Project <span id="count-project">5</span></button>
+            <button class="filter" data-filter="chatgpt">ChatGPT <span id="count-chatgpt">5</span></button>
+          </div>
+        </section>
+
+        <section class="section-heading"><div><h2>Le tue applicazioni</h2></div><p class="result-count" id="result-count">10 applicazioni</p></section>
+        <section class="app-grid" id="app-grid" aria-live="polite"></section>
+        <p class="empty-state" id="empty-state" hidden>Nessun progetto corrisponde alla ricerca.</p>
+      </main>
+
+      <footer><span>Launchpad / locale</span><span>Le istruzioni provengono dai README dei progetti</span></footer>
+    </div>
+    <script src="app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }));
+      }
+    </script>
+  </body>
+</html>
